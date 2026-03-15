@@ -1,0 +1,22 @@
+<app-hero-banner
+  overline="Gallery"
+  title="A Glimpse Inside"
+  subtitle="Explore the ambiance, artistry, and flavors that define La Maison."
+  [ctaText]="''"
+  ctaLink="/contact">
+</app-hero-banner>
+
+<section class="section">
+  <div class="container">
+    <div class="gallery-grid">
+      @for (item of galleryItems; track item.label) {
+        <div class="gallery-item" [class.wide]="item.span === 'wide'">
+          <div class="gallery-placeholder">
+            <span class="gallery-emoji">{{ item.emoji }}</span>
+          </div>
+          <div class="gallery-label">{{ item.label }}</div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

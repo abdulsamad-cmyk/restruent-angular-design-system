@@ -1,0 +1,157 @@
+@import '../../../styles/colors';
+@import '../../../styles/typography';
+@import '../../../styles/spacing';
+@import '../../../styles/breakpoints';
+
+// Features
+.features-section {
+  background: $color-bg-secondary;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-10;
+  text-align: center;
+
+  @include md {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.feature-item {
+  .feature-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: $radius-full;
+    background: $color-primary-100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto $space-6;
+
+    mat-icon {
+      font-size: 28px;
+      width: 28px;
+      height: 28px;
+      color: $color-primary-700;
+    }
+  }
+
+  h5 {
+    margin-bottom: $space-3;
+  }
+
+  p {
+    @include body-small;
+    color: $color-text-secondary;
+    max-width: 280px;
+    margin: 0 auto;
+  }
+}
+
+// Menu Section
+.menu-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-8;
+
+  @include sm { grid-template-columns: repeat(2, 1fr); }
+  @include lg { grid-template-columns: repeat(4, 1fr); }
+}
+
+.section-cta {
+  text-align: center;
+  margin-top: $space-12;
+}
+
+// Story Section
+.story-section {
+  background: $color-bg-secondary;
+}
+
+.story-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-12;
+  align-items: center;
+
+  @include lg {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.story-image {
+  border-radius: $radius-lg;
+  overflow: hidden;
+}
+
+.image-placeholder-large {
+  height: 400px;
+  background: linear-gradient(135deg, $color-neutral-200 0%, $color-neutral-300 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: $radius-lg;
+
+  span {
+    font-size: 80px;
+  }
+}
+
+.story-content {
+  .overline {
+    display: block;
+    margin-bottom: $space-3;
+  }
+
+  h2 {
+    margin-bottom: $space-6;
+  }
+
+  p {
+    @include body-large;
+    margin-bottom: $space-6;
+  }
+}
+
+// Testimonials
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-8;
+
+  @include md { grid-template-columns: repeat(2, 1fr); }
+  @include lg { grid-template-columns: repeat(3, 1fr); }
+}
+
+// CTA Section
+.cta-section {
+  background: $color-neutral-900;
+}
+
+.cta-content {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto;
+
+  .overline {
+    color: $color-primary-300;
+  }
+
+  h2 {
+    color: $color-text-inverse;
+    margin-bottom: $space-6;
+  }
+
+  p {
+    @include body-large;
+    color: $color-neutral-400;
+    margin-bottom: $space-10;
+  }
+}
+
+.cta-btn {
+  @include button-text;
+  padding: $space-4 $space-10;
+}

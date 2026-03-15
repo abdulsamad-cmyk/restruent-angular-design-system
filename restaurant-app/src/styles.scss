@@ -1,0 +1,130 @@
+@use '@angular/material' as mat;
+@import './styles/colors';
+@import './styles/typography';
+@import './styles/spacing';
+@import './styles/breakpoints';
+
+// Material Theme
+$restaurant-primary: mat.define-palette(mat.$amber-palette, 800, 600, 900);
+$restaurant-accent: mat.define-palette(mat.$green-palette, 800, 600, 900);
+$restaurant-warn: mat.define-palette(mat.$red-palette);
+
+$restaurant-theme: mat.define-light-theme((
+  color: (
+    primary: $restaurant-primary,
+    accent: $restaurant-accent,
+    warn: $restaurant-warn,
+  ),
+  typography: mat.define-typography-config(
+    $font-family: 'Inter, sans-serif',
+    $headline-1: mat.define-typography-level(60px, 1.2, 700, 'Playfair Display, serif'),
+    $headline-2: mat.define-typography-level(48px, 1.2, 700, 'Playfair Display, serif'),
+    $headline-3: mat.define-typography-level(40px, 1.35, 600, 'Playfair Display, serif'),
+    $headline-4: mat.define-typography-level(32px, 1.35, 600, 'Playfair Display, serif'),
+    $headline-5: mat.define-typography-level(24px, 1.35, 500, 'Playfair Display, serif'),
+    $headline-6: mat.define-typography-level(20px, 1.5, 500, 'Playfair Display, serif'),
+    $body-1: mat.define-typography-level(16px, 1.5, 400),
+    $body-2: mat.define-typography-level(14px, 1.5, 400),
+    $button: mat.define-typography-level(14px, 1, 600, $letter-spacing: 0.025em),
+  ),
+  density: 0,
+));
+
+@include mat.core();
+@include mat.all-component-themes($restaurant-theme);
+
+// ===========================================
+// GLOBAL RESET & BASE
+// ===========================================
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  height: 100%;
+}
+
+body {
+  font-family: $font-body;
+  font-size: $font-size-base;
+  font-weight: $font-weight-regular;
+  line-height: $line-height-normal;
+  color: $color-text-primary;
+  background-color: $color-bg-primary;
+  height: 100%;
+}
+
+h1 { @include heading-1; }
+h2 { @include heading-2; }
+h3 { @include heading-3; }
+h4 { @include heading-4; }
+h5 { @include heading-5; }
+h6 { @include heading-6; }
+
+h1, h2, h3, h4, h5, h6 {
+  color: $color-text-primary;
+  margin-bottom: $space-4;
+}
+
+p {
+  @include body-base;
+  color: $color-text-secondary;
+  margin-bottom: $space-4;
+}
+
+a {
+  color: $color-text-link;
+  text-decoration: none;
+  transition: color 0.2s ease;
+  &:hover { color: $color-primary-500; }
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.container {
+  max-width: $container-max-width;
+  margin: 0 auto;
+  padding: 0 $container-padding;
+}
+
+.section {
+  padding: $section-padding-y 0;
+}
+
+.overline {
+  @include overline;
+  color: $color-primary-500;
+  margin-bottom: $space-2;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: $space-12;
+
+  .overline { display: block; margin-bottom: $space-2; }
+  h2 { margin-bottom: $space-4; }
+  p {
+    @include body-large;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+}
+
+::selection {
+  background-color: $color-primary-100;
+  color: $color-text-primary;
+}
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: $color-neutral-100; }
+::-webkit-scrollbar-thumb { background: $color-neutral-400; border-radius: $radius-full; }

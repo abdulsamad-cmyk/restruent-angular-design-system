@@ -1,0 +1,125 @@
+@import '../../../../styles/colors';
+@import '../../../../styles/typography';
+@import '../../../../styles/spacing';
+@import '../../../../styles/breakpoints';
+
+.footer {
+  background: $color-neutral-900;
+  color: $color-text-inverse;
+  padding: $space-16 0 $space-8;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-10;
+  margin-bottom: $space-12;
+
+  @include md {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include lg {
+    grid-template-columns: 2fr 1fr 1.5fr 1.5fr;
+  }
+}
+
+.footer-logo {
+  font-family: $font-display;
+  font-size: $font-size-2xl;
+  color: $color-primary-300;
+  margin-bottom: $space-4;
+}
+
+.footer-tagline {
+  @include body-base;
+  color: $color-neutral-400;
+  max-width: 280px;
+}
+
+.footer-links {
+  h6 {
+    color: $color-text-inverse;
+    margin-bottom: $space-6;
+  }
+
+  nav {
+    display: flex;
+    flex-direction: column;
+    gap: $space-3;
+  }
+
+  a {
+    @include body-small;
+    color: $color-neutral-400;
+    text-decoration: none;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: $color-primary-300;
+    }
+  }
+}
+
+.footer-hours {
+  h6 {
+    color: $color-text-inverse;
+    margin-bottom: $space-6;
+  }
+}
+
+.hours-list {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+}
+
+.hours-row {
+  @include body-small;
+  display: flex;
+  justify-content: space-between;
+  color: $color-neutral-400;
+  gap: $space-4;
+}
+
+.footer-contact {
+  h6 {
+    color: $color-text-inverse;
+    margin-bottom: $space-6;
+  }
+}
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+}
+
+.contact-row {
+  display: flex;
+  align-items: flex-start;
+  gap: $space-3;
+  @include body-small;
+  color: $color-neutral-400;
+
+  mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+    color: $color-primary-300;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+}
+
+.footer-bottom {
+  border-top: 1px solid $color-neutral-700;
+  padding-top: $space-8;
+  text-align: center;
+
+  p {
+    @include caption;
+    color: $color-neutral-500;
+    margin: 0;
+  }
+}

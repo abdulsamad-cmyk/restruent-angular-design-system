@@ -1,0 +1,17 @@
+<mat-card class="testimonial-card" appearance="outlined">
+  <mat-card-content>
+    <div class="stars">
+      @for (star of stars; track $index) {
+        <mat-icon class="star-icon">star</mat-icon>
+      }
+    </div>
+    <blockquote class="quote">"{{ quote }}"</blockquote>
+    <div class="author-info">
+      <div class="author-avatar">{{ author.charAt(0) }}</div>
+      <div>
+        <p class="author-name">{{ author }}</p>
+        <p class="author-role">{{ role }}</p>
+      </div>
+    </div>
+  </mat-card-content>
+</mat-card>

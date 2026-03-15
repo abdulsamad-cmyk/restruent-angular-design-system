@@ -1,0 +1,110 @@
+@import '../../../styles/colors';
+@import '../../../styles/typography';
+@import '../../../styles/spacing';
+@import '../../../styles/breakpoints';
+
+.story-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-12;
+  align-items: center;
+
+  @include lg { grid-template-columns: 1fr 1fr; }
+}
+
+.placeholder-block {
+  height: 400px;
+  background: linear-gradient(135deg, $color-neutral-200, $color-neutral-300);
+  border-radius: $radius-lg;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 80px;
+}
+
+.story-text {
+  .overline { display: block; margin-bottom: $space-3; }
+  h2 { margin-bottom: $space-6; }
+  p { @include body-large; margin-bottom: $space-6; }
+}
+
+// Values
+.values-section {
+  background: $color-bg-secondary;
+}
+
+.values-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-8;
+  @include sm { grid-template-columns: repeat(2, 1fr); }
+  @include lg { grid-template-columns: repeat(4, 1fr); }
+}
+
+.value-card {
+  text-align: center;
+  padding: $space-8;
+  background: $color-surface;
+  border-radius: $radius-lg;
+  border: 1px solid $color-neutral-200;
+}
+
+.value-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: $radius-full;
+  background: $color-accent-50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto $space-6;
+
+  mat-icon {
+    color: $color-accent-700;
+    font-size: 24px;
+    width: 24px;
+    height: 24px;
+  }
+}
+
+.value-card h5 { margin-bottom: $space-3; }
+.value-card p { @include body-small; color: $color-text-secondary; margin: 0; }
+
+// Team
+.team-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-8;
+  @include md { grid-template-columns: repeat(3, 1fr); }
+}
+
+.team-card {
+  text-align: center;
+  padding: $space-8;
+}
+
+.team-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: $radius-full;
+  background: $color-primary-100;
+  color: $color-primary-700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: $font-display;
+  font-size: $font-size-2xl;
+  font-weight: $font-weight-bold;
+  margin: 0 auto $space-6;
+}
+
+.team-role {
+  @include overline;
+  color: $color-primary-500;
+  margin-bottom: $space-4;
+}
+
+.team-bio {
+  @include body-small;
+  color: $color-text-secondary;
+}

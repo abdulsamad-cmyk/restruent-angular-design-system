@@ -1,0 +1,16 @@
+@use '@angular/material' as mat;
+
+$restaurant-primary: mat.define-palette(mat.$amber-palette, 800, 600, 900);
+$restaurant-accent: mat.define-palette(mat.$green-palette, 800, 600, 900);
+$restaurant-warn: mat.define-palette(mat.$red-palette);
+
+$restaurant-theme: mat.define-light-theme((
+  color: (
+    primary: $restaurant-primary,
+    accent: $restaurant-accent,
+    warn: $restaurant-warn,
+  ),
+  density: 0,
+));
+
+@include mat.all-component-themes($restaurant-theme);

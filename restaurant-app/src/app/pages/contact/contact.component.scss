@@ -1,0 +1,119 @@
+@import '../../../styles/colors';
+@import '../../../styles/typography';
+@import '../../../styles/spacing';
+@import '../../../styles/breakpoints';
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-12;
+
+  @include lg { grid-template-columns: 3fr 2fr; }
+}
+
+.form-block {
+  h3 { margin-bottom: $space-3; }
+
+  .form-subtitle {
+    @include body-base;
+    color: $color-text-secondary;
+    margin-bottom: $space-8;
+  }
+}
+
+.reservation-form {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-6;
+
+  @include sm { grid-template-columns: 1fr 1fr; }
+}
+
+.full-width {
+  width: 100%;
+}
+
+.submit-btn {
+  @include button-text;
+  padding: $space-4 $space-10;
+  align-self: flex-start;
+  margin-top: $space-4;
+}
+
+// Info sidebar
+.info-block {
+  display: flex;
+  flex-direction: column;
+  gap: $space-8;
+}
+
+.info-card {
+  background: $color-surface-alt;
+  border-radius: $radius-lg;
+  padding: $space-8;
+
+  h5 { margin-bottom: $space-6; }
+}
+
+.info-row {
+  display: flex;
+  gap: $space-4;
+  margin-bottom: $space-6;
+
+  &:last-child { margin-bottom: 0; }
+
+  mat-icon {
+    color: $color-primary-500;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+}
+
+.info-label {
+  @include caption;
+  color: $color-text-secondary;
+  margin-bottom: $space-1;
+}
+
+.info-value {
+  @include body-base;
+  color: $color-text-primary;
+  margin: 0;
+}
+
+.hours-table {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+}
+
+.hours-entry {
+  display: flex;
+  justify-content: space-between;
+  @include body-small;
+  color: $color-text-secondary;
+}
+
+.map-placeholder {
+  height: 200px;
+  background: $color-neutral-200;
+  border-radius: $radius-lg;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: $space-2;
+  color: $color-text-secondary;
+
+  mat-icon {
+    font-size: 40px;
+    width: 40px;
+    height: 40px;
+  }
+}

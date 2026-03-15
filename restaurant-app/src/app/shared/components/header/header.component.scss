@@ -1,0 +1,123 @@
+@import '../../../../styles/colors';
+@import '../../../../styles/typography';
+@import '../../../../styles/spacing';
+@import '../../../../styles/breakpoints';
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid $color-neutral-200;
+  transition: all 0.3s ease;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+}
+
+.logo {
+  text-decoration: none;
+}
+
+.logo-text {
+  font-family: $font-display;
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  color: $color-text-primary;
+  letter-spacing: $letter-spacing-tight;
+}
+
+.desktop-nav {
+  display: none;
+  gap: $space-8;
+
+  @include lg {
+    display: flex;
+  }
+}
+
+.nav-link {
+  @include body-small;
+  font-weight: $font-weight-medium;
+  color: $color-text-secondary;
+  text-decoration: none;
+  padding: $space-2 0;
+  position: relative;
+  letter-spacing: $letter-spacing-wide;
+  text-transform: uppercase;
+  transition: color 0.2s ease;
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: $color-primary-500;
+    transition: width 0.3s ease;
+  }
+
+  &:hover,
+  &.active {
+    color: $color-text-primary;
+
+    &::after {
+      width: 100%;
+    }
+  }
+}
+
+.reserve-btn {
+  display: none;
+  @include lg {
+    display: inline-flex;
+  }
+}
+
+.mobile-toggle {
+  @include lg {
+    display: none;
+  }
+}
+
+.mobile-nav {
+  background: $color-bg-primary;
+  border-top: 1px solid $color-neutral-200;
+  padding: $space-6;
+
+  @include lg {
+    display: none;
+  }
+
+  nav {
+    display: flex;
+    flex-direction: column;
+    gap: $space-4;
+  }
+}
+
+.mobile-link {
+  @include body-base;
+  font-weight: $font-weight-medium;
+  color: $color-text-secondary;
+  text-decoration: none;
+  padding: $space-3 0;
+  border-bottom: 1px solid $color-neutral-100;
+
+  &.active {
+    color: $color-primary-500;
+  }
+}
+
+.mobile-reserve {
+  margin-top: $space-4;
+  text-align: center;
+}

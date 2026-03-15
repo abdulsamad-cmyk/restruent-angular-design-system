@@ -1,0 +1,65 @@
+<app-hero-banner
+  overline="Our Story"
+  title="A Passion for Perfection"
+  subtitle="Since 1998, La Maison has been a haven for those who appreciate the art of fine dining."
+  [ctaText]="''"
+  ctaLink="/contact">
+</app-hero-banner>
+
+<!-- Story Section -->
+<section class="section">
+  <div class="container">
+    <div class="story-layout">
+      <div class="story-image-block">
+        <div class="placeholder-block">🏛️</div>
+      </div>
+      <div class="story-text">
+        <span class="overline">Since 1998</span>
+        <h2>From a Dream to a Destination</h2>
+        <p>La Maison was born from Chef Antoine Durand's vision to create a space where exquisite food meets genuine hospitality. What began as a small bistro in the heart of the city has grown into one of the most celebrated dining destinations.</p>
+        <p>Our kitchen is guided by a simple principle — let the ingredients speak. We honor seasonal produce, sustainable sourcing, and time-tested techniques to deliver flavors that surprise and delight.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Values Section -->
+<section class="section values-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="overline">Our Values</span>
+      <h2>What We Stand For</h2>
+    </div>
+    <div class="values-grid">
+      @for (value of values; track value.title) {
+        <div class="value-card">
+          <div class="value-icon">
+            <mat-icon>{{ value.icon }}</mat-icon>
+          </div>
+          <h5>{{ value.title }}</h5>
+          <p>{{ value.description }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Team Section -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="overline">The Team</span>
+      <h2>Meet Our Culinary Artists</h2>
+    </div>
+    <div class="team-grid">
+      @for (member of team; track member.name) {
+        <div class="team-card">
+          <div class="team-avatar">{{ member.name.charAt(0) }}</div>
+          <h5>{{ member.name }}</h5>
+          <p class="team-role">{{ member.role }}</p>
+          <p class="team-bio">{{ member.bio }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>

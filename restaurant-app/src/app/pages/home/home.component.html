@@ -1,0 +1,104 @@
+<app-hero-banner
+  overline="Welcome to La Maison"
+  title="Where Every Meal Becomes a Memory"
+  subtitle="Discover an exquisite culinary journey with farm-fresh ingredients and timeless recipes, served in an atmosphere of warmth and elegance."
+  ctaText="Reserve Your Table"
+  ctaLink="/contact">
+</app-hero-banner>
+
+<!-- Features Section -->
+<section class="section features-section">
+  <div class="container">
+    <div class="features-grid">
+      @for (feature of features; track feature.title) {
+        <div class="feature-item">
+          <div class="feature-icon">
+            <mat-icon>{{ feature.icon }}</mat-icon>
+          </div>
+          <h5>{{ feature.title }}</h5>
+          <p>{{ feature.description }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Featured Menu Section -->
+<section class="section menu-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="overline">Our Menu</span>
+      <h2>Chef's Signature Dishes</h2>
+      <p>Handcrafted with passion using the freshest seasonal ingredients from local farms and artisan producers.</p>
+    </div>
+
+    <div class="menu-grid">
+      @for (dish of featuredDishes; track dish.name) {
+        <app-menu-card
+          [name]="dish.name"
+          [description]="dish.description"
+          [price]="dish.price"
+          [tags]="dish.tags">
+        </app-menu-card>
+      }
+    </div>
+
+    <div class="section-cta">
+      <a routerLink="/menu" mat-stroked-button color="primary">View Full Menu</a>
+    </div>
+  </div>
+</section>
+
+<!-- Story Section -->
+<section class="section story-section">
+  <div class="container">
+    <div class="story-grid">
+      <div class="story-image">
+        <div class="image-placeholder-large">
+          <span>🍷</span>
+        </div>
+      </div>
+      <div class="story-content">
+        <span class="overline">Our Story</span>
+        <h2>A Tradition of Excellence Since 1998</h2>
+        <p>Founded by Chef Antoine Durand, La Maison has been a cornerstone of fine dining for over two decades. Our philosophy is simple — honor the ingredients, respect the craft, and create moments that linger long after the last bite.</p>
+        <p>Every dish on our menu is a reflection of our commitment to quality, creativity, and the timeless art of French-inspired cuisine with a modern twist.</p>
+        <a routerLink="/about" mat-stroked-button color="primary">Read Our Story</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="section testimonials-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="overline">Testimonials</span>
+      <h2>What Our Guests Say</h2>
+      <p>Hear from those who have experienced the warmth and flavors of La Maison.</p>
+    </div>
+
+    <div class="testimonials-grid">
+      @for (testimonial of testimonials; track testimonial.author) {
+        <app-testimonial-card
+          [quote]="testimonial.quote"
+          [author]="testimonial.author"
+          [role]="testimonial.role"
+          [rating]="testimonial.rating">
+        </app-testimonial-card>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="section cta-section">
+  <div class="container">
+    <div class="cta-content">
+      <span class="overline">Reserve Now</span>
+      <h2>Ready for an Unforgettable Evening?</h2>
+      <p>Book your table today and let us craft a dining experience tailored just for you.</p>
+      <a routerLink="/contact" mat-flat-button color="primary" class="cta-btn">Make a Reservation</a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,129 @@
+<app-hero-banner
+  overline="Contact Us"
+  title="Reserve Your Table"
+  subtitle="We'd love to welcome you. Book your table or reach out with any questions."
+  [ctaText]="''"
+  ctaLink="/contact">
+</app-hero-banner>
+
+<section class="section">
+  <div class="container">
+    <div class="contact-grid">
+      <!-- Reservation Form -->
+      <div class="form-block">
+        <h3>Make a Reservation</h3>
+        <p class="form-subtitle">Fill in the details below and we'll confirm your booking shortly.</p>
+
+        <form [formGroup]="reservationForm" (ngSubmit)="onSubmit()" class="reservation-form">
+          <div class="form-row">
+            <mat-form-field appearance="outline">
+              <mat-label>Full Name</mat-label>
+              <input matInput formControlName="name" placeholder="John Doe">
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Email</mat-label>
+              <input matInput formControlName="email" placeholder="john@example.com" type="email">
+            </mat-form-field>
+          </div>
+
+          <div class="form-row">
+            <mat-form-field appearance="outline">
+              <mat-label>Phone (optional)</mat-label>
+              <input matInput formControlName="phone" placeholder="(212) 555-0000">
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Number of Guests</mat-label>
+              <mat-select formControlName="guests">
+                @for (option of guestOptions; track option) {
+                  <mat-option [value]="option">{{ option }} {{ option === '1' ? 'Guest' : 'Guests' }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+          </div>
+
+          <div class="form-row">
+            <mat-form-field appearance="outline">
+              <mat-label>Date</mat-label>
+              <input matInput [matDatepicker]="picker" formControlName="date">
+              <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+              <mat-datepicker #picker></mat-datepicker>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Preferred Time</mat-label>
+              <mat-select formControlName="time">
+                @for (slot of timeSlots; track slot) {
+                  <mat-option [value]="slot">{{ slot }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+          </div>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Special Requests</mat-label>
+            <textarea matInput formControlName="message" rows="4" placeholder="Allergies, celebrations, seating preferences..."></textarea>
+          </mat-form-field>
+
+          <button mat-flat-button color="primary" type="submit" class="submit-btn" [disabled]="reservationForm.invalid">
+            Confirm Reservation
+          </button>
+        </form>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="info-block">
+        <div class="info-card">
+          <h5>Visit Us</h5>
+          <div class="info-row">
+            <mat-icon>location_on</mat-icon>
+            <div>
+              <p class="info-label">Address</p>
+              <p class="info-value">123 Gourmet Avenue<br>New York, NY 10001</p>
+            </div>
+          </div>
+
+          <div class="info-row">
+            <mat-icon>phone</mat-icon>
+            <div>
+              <p class="info-label">Phone</p>
+              <p class="info-value">(212) 555-0147</p>
+            </div>
+          </div>
+
+          <div class="info-row">
+            <mat-icon>email</mat-icon>
+            <div>
+              <p class="info-label">Email</p>
+              <p class="info-value">hello&#64;lamaison.com</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <h5>Opening Hours</h5>
+          <div class="hours-table">
+            <div class="hours-entry">
+              <span>Monday – Friday</span>
+              <span>11:00 AM – 10:00 PM</span>
+            </div>
+            <div class="hours-entry">
+              <span>Saturday</span>
+              <span>10:00 AM – 11:00 PM</span>
+            </div>
+            <div class="hours-entry">
+              <span>Sunday</span>
+              <span>10:00 AM – 9:00 PM</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-placeholder">
+          <mat-icon>map</mat-icon>
+          <span>Google Map</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

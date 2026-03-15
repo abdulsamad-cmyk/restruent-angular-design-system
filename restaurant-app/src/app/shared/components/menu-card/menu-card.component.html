@@ -1,0 +1,21 @@
+<mat-card class="menu-card" appearance="outlined">
+  <div class="card-image" [style.background-color]="'#F5F5F0'">
+    <div class="image-placeholder">
+      <span class="placeholder-icon">🍽️</span>
+    </div>
+  </div>
+  <mat-card-content>
+    <div class="card-header">
+      <h5 class="dish-name">{{ name }}</h5>
+      <span class="dish-price">{{ price }}</span>
+    </div>
+    <p class="dish-description">{{ description }}</p>
+    @if (tags.length > 0) {
+      <div class="dish-tags">
+        @for (tag of tags; track tag) {
+          <span class="tag">{{ tag }}</span>
+        }
+      </div>
+    }
+  </mat-card-content>
+</mat-card>

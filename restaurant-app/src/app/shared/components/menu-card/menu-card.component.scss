@@ -1,0 +1,77 @@
+@import '../../../../styles/colors';
+@import '../../../../styles/typography';
+@import '../../../../styles/spacing';
+
+.menu-card {
+  border-radius: $radius-lg;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid $color-neutral-200;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: $shadow-lg;
+  }
+}
+
+.card-image {
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.image-placeholder {
+  text-align: center;
+}
+
+.placeholder-icon {
+  font-size: 48px;
+}
+
+mat-card-content {
+  padding: $space-6;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: $space-2;
+}
+
+.dish-name {
+  font-family: $font-display;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin: 0;
+}
+
+.dish-price {
+  @include body-base;
+  font-weight: $font-weight-semibold;
+  color: $color-primary-500;
+  white-space: nowrap;
+  margin-left: $space-4;
+}
+
+.dish-description {
+  @include body-small;
+  color: $color-text-secondary;
+  margin-bottom: $space-4;
+}
+
+.dish-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+}
+
+.tag {
+  @include caption;
+  background: $color-accent-50;
+  color: $color-accent-700;
+  padding: $space-1 $space-3;
+  border-radius: $radius-full;
+}

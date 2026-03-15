@@ -1,0 +1,28 @@
+<app-hero-banner
+  overline="Our Menu"
+  title="A Culinary Journey"
+  subtitle="Each dish is crafted with care using the finest seasonal ingredients."
+  [ctaText]="''"
+  ctaLink="/contact">
+</app-hero-banner>
+
+<section class="section">
+  <div class="container">
+    <mat-tab-group mat-stretch-tabs="false" animationDuration="300ms">
+      @for (category of categories; track category.name) {
+        <mat-tab [label]="category.name">
+          <div class="menu-grid">
+            @for (item of category.items; track item.name) {
+              <app-menu-card
+                [name]="item.name"
+                [description]="item.description"
+                [price]="item.price"
+                [tags]="item.tags">
+              </app-menu-card>
+            }
+          </div>
+        </mat-tab>
+      }
+    </mat-tab-group>
+  </div>
+</section>

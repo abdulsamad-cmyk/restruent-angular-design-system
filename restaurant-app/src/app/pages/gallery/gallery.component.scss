@@ -1,0 +1,63 @@
+@import '../../../styles/colors';
+@import '../../../styles/typography';
+@import '../../../styles/spacing';
+@import '../../../styles/breakpoints';
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-6;
+
+  @include sm { grid-template-columns: repeat(2, 1fr); }
+  @include lg { grid-template-columns: repeat(3, 1fr); }
+}
+
+.gallery-item {
+  position: relative;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+
+  &:hover {
+    transform: scale(1.02);
+
+    .gallery-label {
+      opacity: 1;
+    }
+  }
+
+  &.wide {
+    @include sm { grid-column: span 2; }
+  }
+}
+
+.gallery-placeholder {
+  height: 280px;
+  background: linear-gradient(135deg, $color-neutral-100, $color-neutral-200);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  .wide & {
+    height: 320px;
+  }
+}
+
+.gallery-emoji {
+  font-size: 64px;
+}
+
+.gallery-label {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: $space-6;
+  background: linear-gradient(transparent, rgba(0,0,0,0.7));
+  color: $color-text-inverse;
+  @include body-base;
+  font-weight: $font-weight-medium;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}

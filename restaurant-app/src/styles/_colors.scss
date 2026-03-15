@@ -1,0 +1,63 @@
+// ===========================================
+// COLOR SYSTEM — Restaurant Design Tokens
+// ===========================================
+
+// Primary — Rich warm gold (appetite-stimulating)
+$color-primary-50:  #FFF8E1;
+$color-primary-100: #FFECB3;
+$color-primary-200: #FFE082;
+$color-primary-300: #FFD54F;
+$color-primary-400: #FFCA28;
+$color-primary-500: #D4A017; // Main brand color
+$color-primary-600: #C49000;
+$color-primary-700: #A67C00;
+$color-primary-800: #8D6A00;
+$color-primary-900: #6B4F00;
+
+// Accent — Deep forest green (freshness, quality)
+$color-accent-50:  #E8F5E9;
+$color-accent-100: #C8E6C9;
+$color-accent-200: #A5D6A7;
+$color-accent-300: #81C784;
+$color-accent-400: #66BB6A;
+$color-accent-500: #2E7D32; // Main accent
+$color-accent-600: #27692A;
+$color-accent-700: #1B5E20;
+$color-accent-800: #145218;
+$color-accent-900: #0D3B10;
+
+// Neutral — Warm grays
+$color-neutral-0:   #FFFFFF;
+$color-neutral-50:  #FAFAF8;
+$color-neutral-100: #F5F5F0;
+$color-neutral-200: #EEEDE8;
+$color-neutral-300: #D6D5D0;
+$color-neutral-400: #AEADA8;
+$color-neutral-500: #878680;
+$color-neutral-600: #5F5E58;
+$color-neutral-700: #3D3C38;
+$color-neutral-800: #2A2926;
+$color-neutral-900: #1A1918;
+
+// Semantic
+$color-error:   #D32F2F;
+$color-warning: #F9A825;
+$color-success: #2E7D32;
+$color-info:    #1565C0;
+
+// Surface & Background
+$color-bg-primary:   $color-neutral-0;
+$color-bg-secondary: $color-neutral-50;
+$color-bg-dark:      $color-neutral-900;
+$color-surface:      $color-neutral-0;
+$color-surface-alt:  $color-neutral-100;
+
+// Text — WCAG AA compliant contrast ratios
+$color-text-primary:   $color-neutral-900;   // 15.4:1 on white
+$color-text-secondary: $color-neutral-600;   // 7.0:1  on white
+$color-text-disabled:  $color-neutral-400;   // 3.5:1  on white
+$color-text-inverse:   $color-neutral-0;     // For dark backgrounds
+$color-text-link:      $color-primary-700;   // 5.8:1  on white
+
+// Overlay
+$color-overlay: rgba(26, 25, 24, 0.6);

@@ -1,0 +1,67 @@
+@import '../../../../styles/colors';
+@import '../../../../styles/typography';
+@import '../../../../styles/spacing';
+
+.testimonial-card {
+  border-radius: $radius-lg;
+  border: 1px solid $color-neutral-200;
+  padding: $space-8;
+
+  mat-card-content {
+    padding: 0;
+  }
+}
+
+.stars {
+  display: flex;
+  gap: $space-1;
+  margin-bottom: $space-6;
+}
+
+.star-icon {
+  color: $color-primary-500;
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+}
+
+.quote {
+  @include body-large;
+  font-style: italic;
+  color: $color-text-primary;
+  margin-bottom: $space-8;
+  line-height: $line-height-relaxed;
+}
+
+.author-info {
+  display: flex;
+  align-items: center;
+  gap: $space-4;
+}
+
+.author-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: $radius-full;
+  background: $color-primary-100;
+  color: $color-primary-700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: $font-display;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+}
+
+.author-name {
+  @include body-base;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin: 0;
+}
+
+.author-role {
+  @include body-small;
+  color: $color-text-secondary;
+  margin: 0;
+}
